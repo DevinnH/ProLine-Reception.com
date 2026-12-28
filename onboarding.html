@@ -478,7 +478,7 @@
 
   <script>
     // Phase 2: Replace this URL with the Cloudflare Worker provisioning endpoint once deployed.
-    const ONBOARDING_API_URL = "https://services.leadconnectorhq.com/hooks/h4cVP2GYY94OIsLw6Gkm/webhook-trigger/d475e3be-2a37-4659-a196-b1253daa32dd";
+    const ONBOARDING_API_URL = "https://proline-onboarding.prolineailab-bot.workers.dev/onboard";
 
     const params = new URLSearchParams(window.location.search);
     const sessionId = params.get("session_id") || "";
@@ -528,8 +528,15 @@
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(payload)
         });
-        if (!res.ok) throw new Error("Server returned " + res.status);
+        const result = await res.json().catch(() => ({}));
+        if (!res.ok || result.ok === false) throw new Error(result.error || ("Server returned " + res.status));
 
+        if (result.phone_number_pretty) {
+          const firstItem = document.querySelector(".next-list li");
+          if (firstItem) {
+            firstItem.innerHTML = "<strong>1. Your new AI Receptionist Number is live: " + result.phone_number_pretty + "</strong> — call it anytime to test, and check your email for your login to <strong>app.proline-reception.com</strong>.";
+          }
+        }
         document.getElementById("formWrapper").style.display = "none";
         document.getElementById("paymentBanner").style.display = "none";
         document.getElementById("successCard").style.display = "block";

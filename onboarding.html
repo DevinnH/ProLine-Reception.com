@@ -543,7 +543,7 @@
         window.scrollTo({ top: 0, behavior: "smooth" });
       } catch (err) {
         statusMsg.className = "status-msg error";
-        statusMsg.textContent = "Something went wrong sending your setup form. Please try again in a moment.";
+        statusMsg.textContent = "Setup error: " + (err.message || "Something went wrong. Please try again.");
         submitBtn.disabled = false;
         submitBtn.textContent = "Build My AI Receptionist";
       }

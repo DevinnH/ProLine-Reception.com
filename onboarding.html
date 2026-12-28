@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Business Setup | ProLine Reception</title>
+  <meta name="description" content="Complete your business setup so we can build and launch your 24/7 AI receptionist." />
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <style>
+    :root {
+      --bg: #070b12;
+      --bg-2: #0b1220;
+      --card: rgba(255, 255, 255, 0.06);
+      --card-2: rgba(255, 255, 255, 0.09);
+      --text: #f8fafc;
+      --muted: #a8b3c7;
+      --muted-2: #758299;
+      --line: rgba(255, 255, 255, 0.12);
+      --blue: #38bdf8;
+      --blue-2: #2563eb;
+      --green: #22c55e;
+      --gold: #fbbf24;
+      --red: #fb7185;
+      --radius: 22px;
+      --max: 860px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(56, 189, 248, 0.22), transparent 32rem),
+        radial-gradient(circle at top right, rgba(37, 99, 235, 0.20), transparent 34rem),
+        linear-gradient(180deg, #050914 0%, #07101e 48%, #060a12 100%);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: min(var(--max), calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .nav {
+      border-bottom: 1px solid var(--line);
+      background: rgba(7, 11, 18, 0.8);
+      backdrop-filter: blur(14px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 0;
+    }
+
+    .brand-logo {
+      height: 36px;
+      width: auto;
+    }
+
+    .step-pill {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--blue);
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      padding: 6px 14px;
+      border-radius: 999px;
+    }
+
+    main {
+      padding: 48px 0 80px;
+    }
+
+    .banner {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 18px 20px;
+      border-radius: 16px;
+      margin-bottom: 28px;
+      border: 1px solid var(--line);
+      background: var(--card);
+    }
+
+    .banner.verified {
+      background: rgba(34, 197, 94, 0.12);
+      border-color: rgba(34, 197, 94, 0.35);
+    }
+
+    .banner.warning {
+      background: rgba(251, 191, 36, 0.12);
+      border-color: rgba(251, 191, 36, 0.35);
+    }
+
+    .banner-icon {
+      font-size: 1.3rem;
+      line-height: 1.2;
+      flex-shrink: 0;
+    }
+
+    .banner h2 {
+      font-size: 1.05rem;
+      margin-bottom: 4px;
+    }
+
+    .banner p {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .page-head {
+      margin-bottom: 30px;
+    }
+
+    .page-head h1 {
+      font-size: clamp(1.9rem, 4vw, 2.6rem);
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      margin-bottom: 10px;
+    }
+
+    .page-head p {
+      color: var(--muted);
+      font-size: 1.02rem;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 28px;
+      margin-bottom: 22px;
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    .card-sub {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 20px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 16px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-bottom: 16px;
+    }
+
+    .field:last-child {
+      margin-bottom: 0;
+    }
+
+    label {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .hint {
+      font-size: 0.82rem;
+      color: var(--muted-2);
+    }
+
+    input, select, textarea {
+      width: 100%;
+      background: rgba(7, 11, 18, 0.75);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 13px 14px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.96rem;
+      transition: border-color 0.2s ease;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--blue);
+    }
+
+    textarea {
+      min-height: 105px;
+      resize: vertical;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 15px 26px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 1rem;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.2s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--blue), var(--blue-2));
+      color: #fff;
+      width: 100%;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      transform: translateY(-1px);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      background: var(--card-2);
+      border: 1px solid var(--line);
+      color: var(--text);
+      margin-top: 12px;
+    }
+
+    .status-msg {
+      margin-top: 14px;
+      font-size: 0.94rem;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .status-msg.error {
+      color: var(--red);
+    }
+
+    .success-card {
+      display: none;
+      text-align: center;
+      padding: 44px 28px;
+    }
+
+    .success-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: rgba(34, 197, 94, 0.16);
+      border: 1px solid rgba(34, 197, 94, 0.4);
+      color: var(--green);
+      font-size: 1.8rem;
+      margin-bottom: 18px;
+    }
+
+    .success-card h2 {
+      font-size: 1.8rem;
+      margin-bottom: 12px;
+    }
+
+    .success-card p {
+      color: var(--muted);
+      max-width: 560px;
+      margin: 0 auto 22px;
+    }
+
+    .next-list {
+      text-align: left;
+      max-width: 520px;
+      margin: 0 auto 28px;
+      list-style: none;
+      display: grid;
+      gap: 10px;
+    }
+
+    .next-list li {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px 15px;
+      font-size: 0.94rem;
+      color: var(--text);
+    }
+
+    @media (max-width: 680px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .card { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="index.html" aria-label="ProLine Reception home">
+        <img src="logo.png" alt="ProLine Reception Logo" class="brand-logo" />
+      </a>
+      <span class="step-pill">Step 2 of 2: Business Setup</span>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <div id="paymentBanner" class="banner warning">
+        <div class="banner-icon" id="bannerIcon">⚠️</div>
+        <div>
+          <h2 id="bannerTitle">Checking your payment receipt...</h2>
+          <p id="bannerText">Please wait a moment while we confirm your checkout session.</p>
+          <a id="backToPricingBtn" href="index.html#pricing" class="btn btn-secondary" style="display:none; padding:10px 18px; font-size:0.9rem;">View Plans &amp; Pricing</a>
+        </div>
+      </div>
+
+      <div id="formWrapper">
+        <div class="page-head">
+          <h1>Tell us about your business so we can build your AI receptionist.</h1>
+          <p>Fill out the details below (takes about 2 minutes). Our system uses this to configure your dedicated CRM dashboard, custom AI call script, and local phone number.</p>
+        </div>
+
+        <form id="onboardingForm">
+          <input type="hidden" id="stripe_session_id" name="stripe_session_id" />
+          <input type="hidden" id="plan" name="plan" />
+
+          <div class="card">
+            <h3>1. Business &amp; Owner Details</h3>
+            <p class="card-sub">Used to set up your dashboard login and caller notifications.</p>
+
+            <div class="grid-2">
+              <div class="field">
+                <label for="business_name">Business Name *</label>
+                <input type="text" id="business_name" name="business_name" placeholder="e.g., Peachtree Plumbing &amp; Drain" required />
+              </div>
+              <div class="field">
+                <label for="owner_name">Your Full Name *</label>
+                <input type="text" id="owner_name" name="owner_name" placeholder="e.g., Jordan Smith" required />
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="field">
+                <label for="email">Owner Email Address *</label>
+                <input type="email" id="email" name="email" placeholder="you@yourbusiness.com" required />
+                <span class="hint">We will send your login link and new AI phone number here.</span>
+              </div>
+              <div class="field">
+                <label for="business_phone">Current Business Phone *</label>
+                <input type="tel" id="business_phone" name="business_phone" placeholder="(770) 555-0123" required />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="address">Business Street Address *</label>
+              <input type="text" id="address" name="address" placeholder="123 Main St" required />
+            </div>
+
+            <div class="grid-3">
+              <div class="field">
+                <label for="city">City *</label>
+                <input type="text" id="city" name="city" placeholder="Atlanta" required />
+              </div>
+              <div class="field">
+                <label for="state">State *</label>
+                <input type="text" id="state" name="state" placeholder="GA" maxlength="2" required />
+              </div>
+              <div class="field">
+                <label for="postal_code">ZIP Code *</label>
+                <input type="text" id="postal_code" name="postal_code" placeholder="30303" required />
+              </div>
+            </div>
+
+            <div class="field" style="margin-top:16px;">
+              <label for="timezone">Time Zone *</label>
+              <select id="timezone" name="timezone" required>
+                <option value="America/New_York" selected>Eastern Time (ET)</option>
+                <option value="America/Chicago">Central Time (CT)</option>
+                <option value="America/Denver">Mountain Time (MT)</option>
+                <option value="America/Los_Angeles">Pacific Time (PT)</option>
+                <option value="America/Anchorage">Alaska Time (AKT)</option>
+                <option value="Pacific/Honolulu">Hawaii Time (HT)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>2. Industry &amp; AI Phone Number</h3>
+            <p class="card-sub">We load the right call script and CRM pipeline for your line of work.</p>
+
+            <div class="grid-2">
+              <div class="field">
+                <label for="industry">Industry *</label>
+                <select id="industry" name="industry" required>
+                  <option value="" disabled selected>Select your industry...</option>
+                  <option value="home_services">Home Services &amp; Trades (Plumbing, HVAC, Electrical, Pest Control, etc.)</option>
+                  <option value="property_management">Property Management</option>
+                  <option value="healthcare">Healthcare &amp; Clinics</option>
+                  <option value="general_service">General Service Business</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="area_code">Preferred 3-Digit Area Code *</label>
+                <input type="text" id="area_code" name="area_code" placeholder="e.g., 770" pattern="[0-9]{3}" maxlength="3" required />
+                <span class="hint">We will assign a local AI phone number in this area code.</span>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="emergency_transfer_phone">Emergency Transfer Phone Number (Optional)</label>
+              <input type="tel" id="emergency_transfer_phone" name="emergency_transfer_phone" placeholder="(770) 555-0199" />
+              <span class="hint">If a caller has an urgent emergency, the AI can transfer them straight to this number.</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>3. How You Want Calls Handled</h3>
+            <p class="card-sub">Plain-English details your AI receptionist should know when speaking with callers.</p>
+
+            <div class="grid-2">
+              <div class="field">
+                <label for="business_hours">Business Hours *</label>
+                <input type="text" id="business_hours" name="business_hours" placeholder="e.g., Mon-Fri 8am-6pm, Sat 9am-2pm" required />
+              </div>
+              <div class="field">
+                <label for="service_area">Service Area *</label>
+                <input type="text" id="service_area" name="service_area" placeholder="e.g., Metro Atlanta &amp; surrounding counties" required />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="services_offered">Main Services You Offer *</label>
+              <textarea id="services_offered" name="services_offered" placeholder="List the main jobs or services callers ask for (e.g., water heater repair, drain cleaning, AC tune-ups, emergency leak repair)..." required></textarea>
+            </div>
+
+            <div class="field">
+              <label for="custom_notes">Common Questions, Pricing Notes, or Special Rules (Optional)</label>
+              <textarea id="custom_notes" name="custom_notes" placeholder="Any starting prices, service-call fees, or specific questions you always want asked?"></textarea>
+            </div>
+          </div>
+
+          <button type="submit" id="submitBtn" class="btn btn-primary">Build My AI Receptionist</button>
+          <p id="statusMsg" class="status-msg"></p>
+        </form>
+      </div>
+
+      <div id="successCard" class="card success-card">
+        <div class="success-badge">✓</div>
+        <h2>Your AI Receptionist Setup Is Underway!</h2>
+        <p>We received your business details and started building your dedicated CRM dashboard, custom AI script, and local phone number.</p>
+        <ul class="next-list">
+          <li><strong>1. Check your email:</strong> You will receive your new AI phone number and login link for <strong>app.proline-reception.com</strong>.</li>
+          <li><strong>2. Connect your calendar (optional):</strong> Log in and link Google or Outlook Calendar in one click for live in-call booking.</li>
+          <li><strong>3. Forward missed calls:</strong> Follow the 3-step call-forwarding guide in your welcome email to go live immediately.</li>
+        </ul>
+        <a href="index.html" class="btn btn-secondary">Return to ProLine Reception</a>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // Phase 2: Replace this URL with the Cloudflare Worker provisioning endpoint once deployed.
+    const ONBOARDING_API_URL = "https://services.leadconnectorhq.com/hooks/h4cVP2GYY94OIsLw6Gkm/webhook-trigger/d475e3be-2a37-4659-a196-b1253daa32dd";
+
+    const params = new URLSearchParams(window.location.search);
+    const sessionId = params.get("session_id") || "";
+    const planRaw = (params.get("plan") || "").toLowerCase();
+    const planLabels = { starter: "Starter ($297/mo)", growth: "Growth ($497/mo)", pro: "Pro ($697/mo)" };
+    const planLabel = planLabels[planRaw] || "ProLine Reception Plan";
+
+    const banner = document.getElementById("paymentBanner");
+    const bannerIcon = document.getElementById("bannerIcon");
+    const bannerTitle = document.getElementById("bannerTitle");
+    const bannerText = document.getElementById("bannerText");
+    const backBtn = document.getElementById("backToPricingBtn");
+    const submitBtn = document.getElementById("submitBtn");
+
+    document.getElementById("stripe_session_id").value = sessionId;
+    document.getElementById("plan").value = planRaw || "unspecified";
+
+    if (sessionId) {
+      banner.className = "banner verified";
+      bannerIcon.textContent = "✅";
+      bannerTitle.textContent = "Payment Confirmed — " + planLabel;
+      bannerText.textContent = "Your checkout is complete. Fill out your business details below so we can spin up your AI receptionist and CRM account.";
+    } else {
+      banner.className = "banner warning";
+      bannerIcon.textContent = "⚠️";
+      bannerTitle.textContent = "Payment Required Before Setup";
+      bannerText.textContent = "We didn't detect a completed Stripe checkout receipt on this page. Please choose a plan first—you will be redirected right back here automatically after checkout.";
+      backBtn.style.display = "inline-flex";
+      submitBtn.disabled = true;
+    }
+
+    document.getElementById("onboardingForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const statusMsg = document.getElementById("statusMsg");
+      statusMsg.className = "status-msg";
+      statusMsg.textContent = "Submitting your business details...";
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Building Your System...";
+
+      const formData = new FormData(e.target);
+      const payload = Object.fromEntries(formData.entries());
+      payload.source = "proline_self_serve_onboarding";
+
+      try {
+        const res = await fetch(ONBOARDING_API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) throw new Error("Server returned " + res.status);
+
+        document.getElementById("formWrapper").style.display = "none";
+        document.getElementById("paymentBanner").style.display = "none";
+        document.getElementById("successCard").style.display = "block";
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } catch (err) {
+        statusMsg.className = "status-msg error";
+        statusMsg.textContent = "Something went wrong sending your setup form. Please try again in a moment.";
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Build My AI Receptionist";
+      }
+    });
+  </script>
+</body>
+</html>

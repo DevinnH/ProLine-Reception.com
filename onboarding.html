@@ -553,6 +553,22 @@
       .grid-2, .grid-3 { grid-template-columns: 1fr; }
       .card { padding: 20px; }
     }
+  
+    .day-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+    .day-pill { position: relative; }
+    .day-pill input { position: absolute; opacity: 0; pointer-events: none; }
+    .day-pill span {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 48px; padding: 8px 12px; border-radius: 10px;
+      border: 1px solid rgba(148,163,184,.28); background: rgba(15,23,42,.55);
+      color: #cbd5e1; font-size: .88rem; font-weight: 600; cursor: pointer;
+      transition: all .15s ease; user-select: none;
+    }
+    .day-pill input:checked + span {
+      background: rgba(56,189,248,.18); border-color: #38bdf8; color: #f8fafc;
+      box-shadow: 0 0 0 1px rgba(56,189,248,.35);
+    }
+
   </style>
 </head>
 <body>
@@ -729,15 +745,121 @@
             <h3>3. How You Want Calls Handled</h3>
             <p class="card-sub">Plain-English details your AI receptionist should know when speaking with callers.</p>
 
+            <div class="field">
+              <label>Days You Accept Appointments *</label>
+              <div class="day-pills" id="openDaysGroup">
+                <label class="day-pill"><input type="checkbox" name="open_day" value="1" checked /><span>Mon</span></label>
+                <label class="day-pill"><input type="checkbox" name="open_day" value="2" checked /><span>Tue</span></label>
+                <label class="day-pill"><input type="checkbox" name="open_day" value="3" checked /><span>Wed</span></label>
+                <label class="day-pill"><input type="checkbox" name="open_day" value="4" checked /><span>Thu</span></label>
+                <label class="day-pill"><input type="checkbox" name="open_day" value="5" checked /><span>Fri</span></label>
+                <label class="day-pill"><input type="checkbox" name="open_day" value="6" /><span>Sat</span></label>
+                <label class="day-pill"><input type="checkbox" name="open_day" value="0" /><span>Sun</span></label>
+              </div>
+            </div>
+
             <div class="grid-2">
               <div class="field">
-                <label for="business_hours">Business Hours *</label>
-                <input type="text" id="business_hours" name="business_hours" placeholder="e.g., Mon-Fri 8am-6pm, Sat 9am-2pm" required />
+                <label for="open_time">Opening Time *</label>
+                <select id="open_time" name="open_time" required>
+                  <option value="06:00">6:00 AM</option>
+                  <option value="06:30">6:30 AM</option>
+                  <option value="07:00">7:00 AM</option>
+                  <option value="07:30">7:30 AM</option>
+                  <option value="08:00" selected>8:00 AM</option>
+                  <option value="08:30">8:30 AM</option>
+                  <option value="09:00">9:00 AM</option>
+                  <option value="09:30">9:30 AM</option>
+                  <option value="10:00">10:00 AM</option>
+                  <option value="10:30">10:30 AM</option>
+                  <option value="11:00">11:00 AM</option>
+                  <option value="11:30">11:30 AM</option>
+                  <option value="12:00">12:00 PM</option>
+                  <option value="12:30">12:30 PM</option>
+                  <option value="13:00">1:00 PM</option>
+                  <option value="13:30">1:30 PM</option>
+                  <option value="14:00">2:00 PM</option>
+                  <option value="14:30">2:30 PM</option>
+                  <option value="15:00">3:00 PM</option>
+                  <option value="15:30">3:30 PM</option>
+                  <option value="16:00">4:00 PM</option>
+                  <option value="16:30">4:30 PM</option>
+                  <option value="17:00">5:00 PM</option>
+                  <option value="17:30">5:30 PM</option>
+                  <option value="18:00">6:00 PM</option>
+                  <option value="18:30">6:30 PM</option>
+                  <option value="19:00">7:00 PM</option>
+                  <option value="19:30">7:30 PM</option>
+                  <option value="20:00">8:00 PM</option>
+                  <option value="20:30">8:30 PM</option>
+                  <option value="21:00">9:00 PM</option>
+                  <option value="21:30">9:30 PM</option>
+                </select>
               </div>
               <div class="field">
-                <label for="service_area">Service Area *</label>
-                <input type="text" id="service_area" name="service_area" placeholder="e.g., Metro Atlanta &amp; surrounding counties" required />
+                <label for="close_time">Closing Time *</label>
+                <select id="close_time" name="close_time" required>
+                  <option value="07:00">7:00 AM</option>
+                  <option value="07:30">7:30 AM</option>
+                  <option value="08:00">8:00 AM</option>
+                  <option value="08:30">8:30 AM</option>
+                  <option value="09:00">9:00 AM</option>
+                  <option value="09:30">9:30 AM</option>
+                  <option value="10:00">10:00 AM</option>
+                  <option value="10:30">10:30 AM</option>
+                  <option value="11:00">11:00 AM</option>
+                  <option value="11:30">11:30 AM</option>
+                  <option value="12:00">12:00 PM</option>
+                  <option value="12:30">12:30 PM</option>
+                  <option value="13:00">1:00 PM</option>
+                  <option value="13:30">1:30 PM</option>
+                  <option value="14:00">2:00 PM</option>
+                  <option value="14:30">2:30 PM</option>
+                  <option value="15:00">3:00 PM</option>
+                  <option value="15:30">3:30 PM</option>
+                  <option value="16:00">4:00 PM</option>
+                  <option value="16:30">4:30 PM</option>
+                  <option value="17:00" selected>5:00 PM</option>
+                  <option value="17:30">5:30 PM</option>
+                  <option value="18:00">6:00 PM</option>
+                  <option value="18:30">6:30 PM</option>
+                  <option value="19:00">7:00 PM</option>
+                  <option value="19:30">7:30 PM</option>
+                  <option value="20:00">8:00 PM</option>
+                  <option value="20:30">8:30 PM</option>
+                  <option value="21:00">9:00 PM</option>
+                  <option value="21:30">9:30 PM</option>
+                  <option value="22:00">10:00 PM</option>
+                  <option value="22:30">10:30 PM</option>
+                </select>
               </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="field">
+                <label for="slot_duration_minutes">Default Appointment Length *</label>
+                <select id="slot_duration_minutes" name="slot_duration_minutes" required>
+                  <option value="15">15 minutes</option>
+                  <option value="30" selected>30 minutes</option>
+                  <option value="45">45 minutes</option>
+                  <option value="60">1 hour (60 minutes)</option>
+                  <option value="90">1.5 hours (90 minutes)</option>
+                  <option value="120">2 hours (120 minutes)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="slot_buffer_minutes">Buffer Between Appointments</label>
+                <select id="slot_buffer_minutes" name="slot_buffer_minutes">
+                  <option value="0" selected>No buffer (back-to-back)</option>
+                  <option value="15">15 minutes</option>
+                  <option value="30">30 minutes</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="service_area">Service Area *</label>
+              <input type="text" id="service_area" name="service_area" placeholder="e.g., Metro Atlanta &amp; surrounding counties" required />
             </div>
 
             <div class="field">
@@ -1030,8 +1152,42 @@
       submitBtn.disabled = true;
       submitBtn.textContent = "Building Your System...";
 
+      const openDays = Array.from(document.querySelectorAll('input[name="open_day"]:checked')).map(el => parseInt(el.value, 10));
+      if (!openDays.length) {
+        statusMsg.className = "status-msg error";
+        statusMsg.textContent = "Please select at least one day you accept appointments.";
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Build My AI Receptionist";
+        return;
+      }
+      const openTimeVal = document.getElementById("open_time").value;
+      const closeTimeVal = document.getElementById("close_time").value;
+      if (closeTimeVal <= openTimeVal) {
+        statusMsg.className = "status-msg error";
+        statusMsg.textContent = "Closing time must be later than opening time.";
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Build My AI Receptionist";
+        return;
+      }
+
+      const dayLabels = { 0: "Sun", 1: "Mon", 2: "Tue", 3: "Wed", 4: "Thu", 5: "Fri", 6: "Sat" };
+      const fmtTime = (hm) => {
+        const [hh, mm] = hm.split(":").map(Number);
+        const ap = hh >= 12 ? "PM" : "AM";
+        const h12 = ((hh + 11) % 12) + 1;
+        return `${h12}:${String(mm).padStart(2, "0")} ${ap}`;
+      };
+      const daysSummary = openDays.map(d => dayLabels[d]).join(", ");
+
       const formData = new FormData(e.target);
       const payload = Object.fromEntries(formData.entries());
+      delete payload.open_day;
+      payload.open_days = openDays;
+      payload.open_time = openTimeVal;
+      payload.close_time = closeTimeVal;
+      payload.slot_duration_minutes = parseInt(payload.slot_duration_minutes, 10) || 30;
+      payload.slot_buffer_minutes = parseInt(payload.slot_buffer_minutes, 10) || 0;
+      payload.business_hours = `${daysSummary} ${fmtTime(openTimeVal)} - ${fmtTime(closeTimeVal)}`;
       payload.source = "proline_self_serve_onboarding";
 
       try {

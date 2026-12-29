@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Start Here — Client Guide | ProLine Reception</title>
+  <meta name="description" content="Plain-English quick-start guide to using your ProLine Reception dashboard." />
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <style>
+    :root {
+      --bg: #070b12;
+      --bg-2: #0b1220;
+      --card: rgba(255, 255, 255, 0.06);
+      --card-hover: rgba(255, 255, 255, 0.09);
+      --text: #f8fafc;
+      --muted: #a8b3c7;
+      --muted-2: #758299;
+      --line: rgba(255, 255, 255, 0.12);
+      --blue: #38bdf8;
+      --blue-2: #2563eb;
+      --green: #22c55e;
+      --gold: #fbbf24;
+      --radius: 18px;
+      --max: 960px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(56, 189, 248, 0.18), transparent 30rem),
+        radial-gradient(circle at top right, rgba(37, 99, 235, 0.18), transparent 32rem),
+        linear-gradient(180deg, #050914 0%, #07101e 48%, #060a12 100%);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: min(var(--max), calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .topbar {
+      border-bottom: 1px solid var(--line);
+      background: rgba(7, 11, 18, 0.85);
+      backdrop-filter: blur(14px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand img {
+      height: 32px;
+      width: auto;
+    }
+
+    .pill {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--blue);
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      padding: 5px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    main {
+      padding: 36px 0 64px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.12), rgba(37, 99, 235, 0.10));
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: var(--radius);
+      padding: 28px;
+      margin-bottom: 28px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.5rem, 2.8vw, 2.1rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 68ch;
+      font-size: 0.98rem;
+    }
+
+    .hero-tip {
+      margin-top: 16px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.88rem;
+      color: #dcfce7;
+      background: rgba(34, 197, 94, 0.12);
+      border: 1px solid rgba(34, 197, 94, 0.28);
+      padding: 8px 14px;
+      border-radius: 12px;
+    }
+
+    .section-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin: 28px 0 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-title span {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px;
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+
+    .card:hover {
+      background: var(--card-hover);
+      border-color: rgba(56, 189, 248, 0.35);
+    }
+
+    .card-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      color: var(--blue);
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: 12px;
+    }
+
+    .card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+    }
+
+    .card p {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .how-to-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    details {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px 20px;
+    }
+
+    details[open] {
+      border-color: rgba(56, 189, 248, 0.35);
+      background: rgba(255, 255, 255, 0.075);
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.98rem;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    summary::-webkit-details-marker { display: none; }
+
+    summary::after {
+      content: "+";
+      color: var(--blue);
+      font-size: 1.25rem;
+      font-weight: 600;
+      line-height: 1;
+    }
+
+    details[open] summary::after {
+      content: "−";
+    }
+
+    .details-body {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+
+    .details-body ol {
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .details-body strong {
+      color: var(--text);
+    }
+
+    .alerts-box {
+      margin-top: 28px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 22px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+
+    .alert-item h4 {
+      font-size: 0.98rem;
+      margin-bottom: 4px;
+      color: var(--text);
+    }
+
+    .alert-item p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .support-bar {
+      margin-top: 28px;
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.18), rgba(56, 189, 248, 0.10));
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .support-bar h3 {
+      font-size: 1.05rem;
+      margin-bottom: 4px;
+    }
+
+    .support-bar p {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, var(--blue), var(--blue-2));
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 0.92rem;
+      padding: 11px 18px;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      opacity: 0.95;
+    }
+
+    @media (max-width: 600px) {
+      .hero { padding: 20px; }
+      .support-bar { padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <img src="logo.png" alt="ProLine Reception" />
+      </div>
+      <span class="pill">Client Quick-Start Guide</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Welcome to Your ProLine Reception Dashboard</h1>
+      <p>
+        Your 24/7 AI receptionist answers incoming calls, books appointments straight onto your calendar,
+        and saves a plain-English summary of every conversation. You only need to know <strong>4 simple tabs</strong>
+        in the left menu to run everything day to day.
+      </p>
+      <div class="hero-tip">
+        Tip: Want the interactive screen tour again? Click the <strong>? CRM Tour</strong> button in the bottom-right corner anytime.
+      </div>
+    </section>
+
+    <!-- Optional Walkthrough Video Slot: paste an iframe embed here whenever ready -->
+
+    <h2 class="section-title">The 4 Tabs You'll Use Every Day <span>Left Sidebar</span></h2>
+    <section class="grid">
+      <article class="card">
+        <div class="card-badge">1</div>
+        <h3>Calendars</h3>
+        <p>
+          See every appointment your AI receptionist books in real time. You can also edit your business hours,
+          appointment length, or block off days right inside <strong>Calendar Settings</strong>.
+        </p>
+      </article>
+
+      <article class="card">
+        <div class="card-badge">2</div>
+        <h3>Contacts</h3>
+        <p>
+          Every caller is saved here automatically with their name, phone number, and email. Click any caller's name
+          and open the <strong>Notes</strong> tab on the right to read their AI call summary.
+        </p>
+      </article>
+
+      <article class="card">
+        <div class="card-badge">3</div>
+        <h3>Opportunities</h3>
+        <p>
+          Your visual lead board. See booked appointments alongside callers who had a question or asked for a callback,
+          and drag cards across columns as you complete jobs.
+        </p>
+      </article>
+
+      <article class="card">
+        <div class="card-badge">4</div>
+        <h3>Conversations</h3>
+        <p>
+          Your all-in-one inbox for customer messages and email threads. Click any caller to review past messages or
+          send a quick follow-up without leaving your dashboard.
+        </p>
+      </article>
+    </section>
+
+    <h2 class="section-title">Step-by-Step How-Tos <span>Click to Expand</span></h2>
+    <section class="how-to-list">
+      <details open>
+        <summary>How to read a caller's AI call summary</summary>
+        <div class="details-body">
+          <ol>
+            <li>Click <strong>Contacts</strong> in the left menu.</li>
+            <li>Click the caller's name (newest callers appear at the top).</li>
+            <li>Look on the right-hand panel and click the <strong>Notes</strong> icon (the little notepad).</li>
+            <li>You'll see the full plain-English summary of what they called about, their urgency, and what service they requested.</li>
+          </ol>
+        </div>
+      </details>
+
+      <details>
+        <summary>How to update your business hours or block off a holiday</summary>
+        <div class="details-body">
+          <ol>
+            <li>Click <strong>Calendars</strong> in the left menu, then click <strong>Calendar Settings</strong> at the top.</li>
+            <li>Click the three dots next to your booking calendar and choose <strong>Edit</strong>.</li>
+            <li>Open the <strong>Availability</strong> tab to adjust your open days, start/end times, appointment length, or buffer time between jobs.</li>
+            <li>Click <strong>Save</strong>. Your AI receptionist checks your live calendar on every call, so changes take effect immediately.</li>
+          </ol>
+        </div>
+      </details>
+
+      <details>
+        <summary>How to check your email alerts (booked vs. callback needed)</summary>
+        <div class="details-body">
+          <ol>
+            <li><strong>When a caller books a time slot:</strong> You automatically get one <strong>Appointment Booked</strong> email right away.</li>
+            <li><strong>When a caller hangs up without booking:</strong> You get one <strong>New Phone Lead</strong> email about 2 minutes later so you know to give them a quick callback—without getting double-emailed for booked jobs.</li>
+          </ol>
+        </div>
+      </details>
+
+      <details>
+        <summary>How to turn call forwarding on or off</summary>
+        <div class="details-body">
+          <ol>
+            <li>Check your <strong>Welcome to ProLine Reception</strong> email for your dedicated AI phone number and your phone carrier's exact dial codes.</li>
+            <li>Dial the <strong>Activate</strong> code from your business phone anytime you want calls forwarded to your AI receptionist.</li>
+            <li>Dial the <strong>Disable</strong> code anytime you want to pause forwarding and answer calls yourself.</li>
+          </ol>
+        </div>
+      </details>
+    </section>
+
+    <section class="alerts-box">
+      <div class="alert-item">
+        <h4>Live Calendar Protection</h4>
+        <p>Your AI receptionist checks your real calendar before offering any time slot, so it will never double-book you.</p>
+      </div>
+      <div class="alert-item">
+        <h4>Need Script or Pricing Changes?</h4>
+        <p>Want your AI receptionist to mention a new service, updated hours, or holiday message? Just send us a quick email and we'll update it for you.</p>
+      </div>
+    </section>
+
+    <section class="support-bar">
+      <div>
+        <h3>Need a hand or want to tweak what your AI says?</h3>
+        <p>Reach out to our team anytime and we'll take care of it for you.</p>
+      </div>
+      <a class="btn" href="mailto:Support@ProLine-Reception.com?subject=ProLine%20Reception%20Dashboard%20Support">
+        Email ProLine Support
+      </a>
+    </section>
+  </main>
+</body>
+</html>

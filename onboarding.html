@@ -305,6 +305,250 @@
       color: var(--text);
     }
 
+    
+    .routing-grid {
+      display: grid;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .routing-option {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: rgba(7, 11, 18, 0.7);
+      border: 1px solid var(--line);
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .routing-option:hover {
+      border-color: rgba(56, 189, 248, 0.45);
+    }
+
+    .routing-option.selected {
+      background: rgba(56, 189, 248, 0.1);
+      border-color: var(--blue);
+    }
+
+    .routing-option input[type="radio"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--blue);
+      flex-shrink: 0;
+      padding: 0;
+    }
+
+    .routing-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .rec-pill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(34, 197, 94, 0.18);
+      color: #4ade80;
+      border: 1px solid rgba(34, 197, 94, 0.35);
+    }
+
+    .routing-desc {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-top: 3px;
+      line-height: 1.45;
+    }
+
+    .loop-warn {
+      display: none;
+      margin-top: 6px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(251, 191, 36, 0.12);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      color: #fde68a;
+      font-size: 0.83rem;
+      line-height: 1.45;
+    }
+
+    .ai-number-box {
+      max-width: 540px;
+      margin: 0 auto 20px;
+      padding: 18px 20px;
+      border-radius: 16px;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      text-align: left;
+    }
+
+    .ai-number-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--blue);
+      font-weight: 700;
+    }
+
+    .ai-number-val {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+
+    .btn-copy {
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid var(--line);
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .btn-copy:hover {
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    .fwd-card {
+      text-align: left;
+      max-width: 540px;
+      margin: 0 auto 24px;
+      padding: 22px;
+      border-radius: 18px;
+      background: rgba(7, 11, 18, 0.72);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+    }
+
+    .fwd-card h3 {
+      font-size: 1.08rem;
+      margin-bottom: 4px;
+      color: var(--text);
+    }
+
+    .fwd-meta {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-bottom: 16px !important;
+      max-width: none !important;
+    }
+
+    .fwd-cta-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .btn-dial {
+      flex: 1 1 240px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 18px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.96rem;
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      color: #ffffff;
+      text-align: center;
+    }
+
+    .fwd-code-chip {
+      display: inline-block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.95rem;
+      padding: 3px 9px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--line);
+      color: #e2e8f0;
+    }
+
+    .fwd-steps {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      margin: 12px 0 14px;
+    }
+
+    .fwd-steps li {
+      font-size: 0.9rem;
+      color: var(--text);
+      line-height: 1.5;
+      padding-left: 22px;
+      position: relative;
+    }
+
+    .fwd-steps li::before {
+      content: attr(data-step);
+      position: absolute;
+      left: 0;
+      color: var(--blue);
+      font-weight: 700;
+    }
+
+    .fwd-tip {
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(56, 189, 248, 0.09);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      font-size: 0.85rem;
+      color: #bae6fd;
+      line-height: 1.5;
+      margin-bottom: 12px;
+    }
+
+    .fwd-undo {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .fwd-undo a {
+      color: var(--blue);
+      font-weight: 600;
+      text-decoration: underline;
+    }
+
+    .test-callout {
+      max-width: 540px;
+      margin: 0 auto 24px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: rgba(34, 197, 94, 0.1);
+      border: 1px solid rgba(34, 197, 94, 0.3);
+      text-align: left;
+      font-size: 0.9rem;
+      color: #dcfce7;
+      line-height: 1.5;
+    }
+
     @media (max-width: 680px) {
       .grid-2, .grid-3 { grid-template-columns: 1fr; }
       .card { padding: 20px; }
@@ -424,10 +668,52 @@
               </div>
             </div>
 
+            <div class="field" style="margin-top:4px;">
+              <label>How should calls reach your AI receptionist? *</label>
+              <div class="routing-grid" id="routingGrid">
+                <label class="routing-option selected" data-mode="missed_after_hours">
+                  <input type="radio" name="call_routing_mode" value="missed_after_hours" checked />
+                  <div>
+                    <div class="routing-title">Keep my current number — Missed calls &amp; after-hours <span class="rec-pill">Recommended</span></div>
+                    <div class="routing-desc">Rings your phone first; AI catches unanswered, busy, and after-hours calls automatically with a tailored greeting.</div>
+                  </div>
+                </label>
+                <label class="routing-option" data-mode="all_calls">
+                  <input type="radio" name="call_routing_mode" value="all_calls" />
+                  <div>
+                    <div class="routing-title">Keep my current number — Forward all calls 24/7</div>
+                    <div class="routing-desc">Every call to your business number goes straight to your AI receptionist right away.</div>
+                  </div>
+                </label>
+                <label class="routing-option" data-mode="new_number">
+                  <input type="radio" name="call_routing_mode" value="new_number" />
+                  <div>
+                    <div class="routing-title">Use a brand-new ProLine local number</div>
+                    <div class="routing-desc">No forwarding needed — put your new local number on your website, Google profile, and ads.</div>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <div class="field" id="carrierField">
+              <label for="phone_carrier">Your Current Phone Provider *</label>
+              <select id="phone_carrier" name="phone_carrier" required>
+                <option value="verizon" selected>Verizon (or Visible)</option>
+                <option value="att">AT&amp;T (or Cricket)</option>
+                <option value="tmobile">T-Mobile (or Mint / Metro)</option>
+                <option value="google_voice">Google Voice</option>
+                <option value="voip">VoIP (RingCentral, OpenPhone, Grasshopper, Nextiva, Dialpad)</option>
+                <option value="landline">Business Landline (Comcast, Spectrum, Cox, etc.)</option>
+                <option value="other">Other Phone Provider</option>
+              </select>
+              <span class="hint">We will generate a personalized 1-tap forwarding code for your exact carrier on the next screen.</span>
+            </div>
+
             <div class="field">
               <label for="emergency_transfer_phone">Emergency Transfer Phone Number (Optional)</label>
               <input type="tel" id="emergency_transfer_phone" name="emergency_transfer_phone" placeholder="(770) 555-0199" />
-              <span class="hint">If a caller has an urgent emergency, the AI can transfer them straight to this number.</span>
+              <span class="hint">If a caller has an urgent emergency, the AI can transfer them straight to this number. Tip: if you forward your main line, use a separate mobile or on-call number here so transfers don't loop back.</span>
+              <div id="loopWarn" class="loop-warn">Heads up: this matches your Current Business Phone. When forwarding your main line, use a different on-call number for transfers so calls don't loop back to your AI.</div>
             </div>
           </div>
 
@@ -464,12 +750,26 @@
 
       <div id="successCard" class="card success-card">
         <div class="success-badge">✓</div>
-        <h2>Your AI Receptionist Setup Is Underway!</h2>
-        <p>We received your business details and started building your dedicated CRM dashboard, custom AI script, and local phone number.</p>
+        <h2 id="successTitle">Your AI Receptionist Is Live!</h2>
+        <p id="successSub">Your dedicated CRM dashboard, custom AI script, and local phone number are ready.</p>
+
+        <div id="aiNumberBox" class="ai-number-box" style="display:none;">
+          <div>
+            <div class="ai-number-label">Your New AI Receptionist Number</div>
+            <div class="ai-number-val" id="aiNumberVal"></div>
+          </div>
+          <button type="button" class="btn-copy" id="copyAiNumBtn">Copy Number</button>
+        </div>
+
+        <div id="forwardingCard" class="fwd-card" style="display:none;"></div>
+
+        <div id="testCallout" class="test-callout" style="display:none;">
+          <strong>30-Second Live Test:</strong> Once activated, call your own business number from another phone (or let it ring through) and hear your AI receptionist answer in your company's name.
+        </div>
+
         <ul class="next-list">
-          <li><strong>1. Check your email:</strong> You will receive your new AI phone number and login link for <strong>app.proline-reception.com</strong>.</li>
-          <li><strong>2. Connect your calendar (optional):</strong> Log in and link Google or Outlook Calendar in one click for live in-call booking.</li>
-          <li><strong>3. Forward missed calls:</strong> Follow the 3-step call-forwarding guide in your welcome email to go live immediately.</li>
+          <li><strong>1. Check your email:</strong> We sent your login link for <strong>app.proline-reception.com</strong> along with a copy of these forwarding instructions so you can also tap them from your phone anytime.</li>
+          <li><strong>2. Connect your calendar (optional):</strong> Log in and link Google or Outlook Calendar in one click for live in-call appointment booking.</li>
         </ul>
         <a href="index.html" class="btn btn-secondary">Return to ProLine Reception</a>
       </div>
@@ -510,6 +810,210 @@
       submitBtn.disabled = true;
     }
 
+    const routingOptions = document.querySelectorAll(".routing-option");
+    const carrierField = document.getElementById("carrierField");
+    const carrierSelect = document.getElementById("phone_carrier");
+    const bizPhoneInput = document.getElementById("business_phone");
+    const transferPhoneInput = document.getElementById("emergency_transfer_phone");
+    const loopWarn = document.getElementById("loopWarn");
+
+    function getSelectedRoutingMode() {
+      const checked = document.querySelector('input[name="call_routing_mode"]:checked');
+      return checked ? checked.value : "missed_after_hours";
+    }
+
+    function digitsOnly(v) {
+      const d = String(v || "").replace(/\D/g, "");
+      return d.length === 11 && d.startsWith("1") ? d.slice(1) : d;
+    }
+
+    function checkTransferLoop() {
+      const mode = getSelectedRoutingMode();
+      const b = digitsOnly(bizPhoneInput.value);
+      const t = digitsOnly(transferPhoneInput.value);
+      loopWarn.style.display = (mode !== "new_number" && b.length === 10 && t.length === 10 && b === t) ? "block" : "none";
+    }
+
+    routingOptions.forEach((opt) => {
+      opt.addEventListener("click", () => {
+        routingOptions.forEach((o) => o.classList.remove("selected"));
+        opt.classList.add("selected");
+        const mode = opt.dataset.mode;
+        const radio = opt.querySelector('input[type="radio"]');
+        if (radio) radio.checked = true;
+        const needsCarrier = mode !== "new_number";
+        carrierField.style.display = needsCarrier ? "flex" : "none";
+        carrierSelect.required = needsCarrier;
+        checkTransferLoop();
+      });
+    });
+
+    bizPhoneInput.addEventListener("input", checkTransferLoop);
+    transferPhoneInput.addEventListener("input", checkTransferLoop);
+
+    function escHtml(s) {
+      return String(s || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+
+    function buildClientForwardingFallback(phoneRaw, phonePretty, mode, carrier) {
+      const ten = digitsOnly(phoneRaw || phonePretty);
+      const pretty = phonePretty || phoneRaw || "";
+      const isMissed = mode === "missed_after_hours";
+      const labels = {
+        verizon: "Verizon / Visible",
+        att: "AT&T / Cricket",
+        tmobile: "T-Mobile / Mint / Metro",
+        google_voice: "Google Voice",
+        voip: "VoIP Phone System",
+        landline: "Business Landline",
+        other: "Your Phone Provider"
+      };
+      if (mode === "new_number") {
+        return {
+          mode: "new_number",
+          carrier_label: "Direct ProLine Local Number",
+          activate_code: "",
+          activate_tel_uri: "",
+          disable_code: "",
+          disable_tel_uri: "",
+          steps: [
+            "Your new local AI receptionist number is " + pretty + ".",
+            "Put this number on your website, Google Business Profile, and ads.",
+            "Call it anytime from your phone to hear your AI receptionist live."
+          ],
+          after_hours_tip: ""
+        };
+      }
+      let activate_code = "", activate_tel_uri = "", disable_code = "", disable_tel_uri = "", steps = [];
+      if (carrier === "verizon") {
+        activate_code = (isMissed ? "*71" : "*72") + ten;
+        activate_tel_uri = "tel:" + activate_code;
+        disable_code = "*73";
+        disable_tel_uri = "tel:*73";
+        steps = [
+          "On your Verizon phone, tap the green button below (or dial " + activate_code + ") and press Call.",
+          "Wait for the confirmation tone or announcement, then hang up.",
+          isMissed ? "Calls ring your phone first; unanswered, busy, and after-hours calls go straight to your AI." : "All incoming calls now go straight to your AI 24/7."
+        ];
+      } else if (carrier === "att") {
+        activate_code = (isMissed ? "*004*1" : "*21*1") + ten + "#";
+        activate_tel_uri = "tel:" + activate_code.replace(/#/g, "%23");
+        disable_code = isMissed ? "##004#" : "#21#";
+        disable_tel_uri = "tel:" + disable_code.replace(/#/g, "%23");
+        steps = [
+          "On your AT&T phone, tap the green button below (or dial " + activate_code + ") and press Call.",
+          "Wait for the on-screen confirmation message, then tap Dismiss.",
+          isMissed ? "Calls ring your phone first; unanswered, busy, and after-hours calls go straight to your AI." : "All incoming calls now go straight to your AI 24/7."
+        ];
+      } else if (carrier === "tmobile") {
+        activate_code = (isMissed ? "**004*1" : "**21*1") + ten + "#";
+        activate_tel_uri = "tel:" + activate_code.replace(/#/g, "%23");
+        disable_code = isMissed ? "##004#" : "##21#";
+        disable_tel_uri = "tel:" + disable_code.replace(/#/g, "%23");
+        steps = [
+          "On your T-Mobile phone, tap the green button below (or dial " + activate_code + ") and press Call.",
+          isMissed ? "If your plan rejects **004*, dial **61*1" + ten + "# for unanswered calls instead." : "Wait for the confirmation message on your screen.",
+          isMissed ? "Unanswered, busy, and after-hours calls now route straight to your AI." : "All incoming calls now go straight to your AI 24/7."
+        ];
+      } else {
+        steps = [
+          "Copy your new AI receptionist number: " + pretty + ".",
+          "Open your phone provider's Call Forwarding / Call Handling settings.",
+          isMissed ? "Set unanswered/busy calls (and After-Hours if available) to forward to " + pretty + "." : "Forward all incoming calls to " + pretty + "."
+        ];
+      }
+      return {
+        mode,
+        carrier_label: labels[carrier] || "Your Phone Provider",
+        activate_code,
+        activate_tel_uri,
+        disable_code,
+        disable_tel_uri,
+        steps,
+        after_hours_tip: isMissed
+          ? (carrier === "voip" || carrier === "google_voice"
+              ? "After-hours tip: In your phone system's Business Hours settings, point After-Hours calls to " + pretty + "."
+              : "After-hours tip: Set a daily iPhone Focus / Do Not Disturb or Android Bedtime schedule (e.g., 6 PM–7 AM). Your phone stays silent and calls automatically roll straight to your AI receptionist.")
+          : ""
+      };
+    }
+
+    function renderForwardingCard(result, payload) {
+      const pretty = result.phone_number_pretty || result.phone_number || "";
+      const aiBox = document.getElementById("aiNumberBox");
+      const aiVal = document.getElementById("aiNumberVal");
+      const copyNumBtn = document.getElementById("copyAiNumBtn");
+      const fwdCard = document.getElementById("forwardingCard");
+      const testCallout = document.getElementById("testCallout");
+
+      if (!pretty) {
+        document.getElementById("successTitle").textContent = "Your AI Receptionist Setup Is Underway!";
+        return;
+      }
+
+      aiVal.textContent = pretty;
+      aiBox.style.display = "flex";
+      copyNumBtn.onclick = () => {
+        navigator.clipboard?.writeText(pretty);
+        copyNumBtn.textContent = "Copied!";
+        setTimeout(() => { copyNumBtn.textContent = "Copy Number"; }, 2000);
+      };
+
+      const mode = result.call_routing_mode || payload.call_routing_mode || "missed_after_hours";
+      const carrier = result.phone_carrier || payload.phone_carrier || "verizon";
+      const guide = result.forwarding_guide || buildClientForwardingFallback(result.phone_number, pretty, mode, carrier);
+
+      const modeTitle = mode === "new_number"
+        ? "Your Direct Local AI Number Is Ready"
+        : (mode === "missed_after_hours"
+            ? "Activate Missed-Call & After-Hours Forwarding"
+            : "Activate 24/7 Call Forwarding");
+
+      let html = '<h3>' + escHtml(modeTitle) + '</h3>';
+      html += '<p class="fwd-meta">Provider: <strong>' + escHtml(guide.carrier_label || carrier) + '</strong></p>';
+
+      if (guide.activate_code && guide.activate_tel_uri) {
+        html += '<div class="fwd-cta-row">';
+        html += '<a class="btn-dial" href="' + escHtml(guide.activate_tel_uri) + '">📞 Tap to Turn On Forwarding (' + escHtml(guide.activate_code) + ')</a>';
+        html += '<button type="button" class="btn-copy" id="copyCodeBtn">Copy Code</button>';
+        html += '</div>';
+      }
+
+      if (Array.isArray(guide.steps) && guide.steps.length) {
+        html += '<ul class="fwd-steps">';
+        guide.steps.forEach((step, idx) => {
+          html += '<li data-step="' + (idx + 1) + '.">' + escHtml(step) + '</li>';
+        });
+        html += '</ul>';
+      }
+
+      if (guide.after_hours_tip) {
+        html += '<div class="fwd-tip">' + escHtml(guide.after_hours_tip) + '</div>';
+      }
+
+      if (guide.disable_code) {
+        html += '<div class="fwd-undo">';
+        html += '<span>Need to turn forwarding off anytime? Dial <span class="fwd-code-chip">' + escHtml(guide.disable_code) + '</span></span>';
+        if (guide.disable_tel_uri) {
+          html += '<a href="' + escHtml(guide.disable_tel_uri) + '">Tap to turn off</a>';
+        }
+        html += '</div>';
+      }
+
+      fwdCard.innerHTML = html;
+      fwdCard.style.display = "block";
+      testCallout.style.display = "block";
+
+      const copyCodeBtn = document.getElementById("copyCodeBtn");
+      if (copyCodeBtn && guide.activate_code) {
+        copyCodeBtn.onclick = () => {
+          navigator.clipboard?.writeText(guide.activate_code);
+          copyCodeBtn.textContent = "Copied!";
+          setTimeout(() => { copyCodeBtn.textContent = "Copy Code"; }, 2000);
+        };
+      }
+    }
+
     document.getElementById("onboardingForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const statusMsg = document.getElementById("statusMsg");
@@ -531,12 +1035,7 @@
         const result = await res.json().catch(() => ({}));
         if (!res.ok || result.ok === false) throw new Error(result.error || ("Server returned " + res.status));
 
-        if (result.phone_number_pretty) {
-          const firstItem = document.querySelector(".next-list li");
-          if (firstItem) {
-            firstItem.innerHTML = "<strong>1. Your new AI Receptionist Number is live: " + result.phone_number_pretty + "</strong> — call it anytime to test, and check your email for your login to <strong>app.proline-reception.com</strong>.";
-          }
-        }
+        renderForwardingCard(result, payload);
         document.getElementById("formWrapper").style.display = "none";
         document.getElementById("paymentBanner").style.display = "none";
         document.getElementById("successCard").style.display = "block";

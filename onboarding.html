@@ -694,26 +694,27 @@
 
             <div class="field" style="margin-top:4px;">
               <label>How should calls reach your AI receptionist? *</label>
+              <span class="hint" style="margin-top:-4px;margin-bottom:4px;">Pick who answers the phone when a customer calls your business.</span>
               <div class="routing-grid" id="routingGrid">
                 <label class="routing-option selected" data-mode="missed_after_hours">
                   <input type="radio" name="call_routing_mode" value="missed_after_hours" checked />
                   <div>
-                    <div class="routing-title">Keep my current number — Missed calls &amp; after-hours <span class="rec-pill">Recommended</span></div>
-                    <div class="routing-desc">Rings your phone first; AI catches unanswered, busy, and after-hours calls automatically with a tailored greeting.</div>
+                    <div class="routing-title">Only when I can't answer (Keep my current number) <span class="rec-pill">Recommended</span></div>
+                    <div class="routing-desc">Your phone still rings like normal. If you're busy, can't pick up, or it's after hours, your AI receptionist answers instead of voicemail.</div>
                   </div>
                 </label>
                 <label class="routing-option" data-mode="all_calls">
                   <input type="radio" name="call_routing_mode" value="all_calls" />
                   <div>
-                    <div class="routing-title">Keep my current number — Forward all calls 24/7</div>
-                    <div class="routing-desc">Every call to your business number goes straight to your AI receptionist right away.</div>
+                    <div class="routing-title">Answer every single call for me (Keep my current number)</div>
+                    <div class="routing-desc">Your phone won't even ring. Every call to your business number goes straight to your AI receptionist 24/7.</div>
                   </div>
                 </label>
                 <label class="routing-option" data-mode="new_number">
                   <input type="radio" name="call_routing_mode" value="new_number" />
                   <div>
-                    <div class="routing-title">Use a brand-new ProLine local number</div>
-                    <div class="routing-desc">No forwarding needed — put your new local number on your website, Google profile, and ads.</div>
+                    <div class="routing-title">Give me a brand-new phone number just for my AI</div>
+                    <div class="routing-desc">We'll give you a separate local phone number. Put this new number on your website, Google page, or ads — nothing to set up on your current phone.</div>
                   </div>
                 </label>
               </div>
@@ -851,6 +852,7 @@
                 <label for="slot_buffer_minutes">Buffer Between Appointments</label>
                 <select id="slot_buffer_minutes" name="slot_buffer_minutes">
                   <option value="0" selected>No buffer (back-to-back)</option>
+                  <option value="10">10 minutes</option>
                   <option value="15">15 minutes</option>
                   <option value="30">30 minutes</option>
                 </select>
@@ -864,7 +866,7 @@
 
             <div class="field">
               <label for="services_offered">Main Services You Offer *</label>
-              <textarea id="services_offered" name="services_offered" placeholder="List the main jobs or services callers ask for (e.g., water heater repair, drain cleaning, AC tune-ups, emergency leak repair)..." required></textarea>
+              <textarea id="services_offered" name="services_offered" placeholder="Select your industry above for tailored examples, or list the main services callers ask for..." required></textarea>
             </div>
 
             <div class="field">
@@ -980,6 +982,23 @@
 
     bizPhoneInput.addEventListener("input", checkTransferLoop);
     transferPhoneInput.addEventListener("input", checkTransferLoop);
+
+    const industrySelect = document.getElementById("industry");
+    const servicesTextarea = document.getElementById("services_offered");
+    const industryServiceExamples = {
+      home_services: "List the main jobs or services callers ask for (e.g., water heater repair, drain cleaning, AC tune-ups, electrical panel upgrades, pest control)...",
+      property_management: "List the main services or inquiries callers ask for (e.g., apartment leasing, property tours, maintenance requests, rent payment questions, owner inquiries)...",
+      healthcare: "List the main visits or services patients ask for (e.g., new patient exams, annual checkups, sick visits, dental cleanings, physical therapy, lab work)...",
+      automotive: "List the main jobs or services callers ask for (e.g., oil changes, brake repair, tire replacement, check-engine diagnostics, detailing, towing)...",
+      legal: "List the main case types or services callers ask for (e.g., personal injury consultations, family law, estate planning, business contracts, criminal defense)...",
+      general_service: "List the main services callers ask for (e.g., consultations, estimates, bookings, repairs, maintenance, recurring appointments)..."
+    };
+    function updateServicesPlaceholder() {
+      const val = industrySelect.value;
+      servicesTextarea.placeholder = industryServiceExamples[val] || "Select your industry above for tailored examples, or list the main services callers ask for...";
+    }
+    industrySelect.addEventListener("change", updateServicesPlaceholder);
+    updateServicesPlaceholder();
 
     function escHtml(s) {
       return String(s || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));

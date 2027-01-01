@@ -734,8 +734,8 @@
               <span class="hint">We will generate a personalized 1-tap forwarding code for your exact carrier on the next screen.</span>
             </div>
 
-            <div class="field">
-              <label for="emergency_transfer_phone">Emergency Transfer Phone Number (Optional)</label>
+            <div class="field" id="emergencyTransferField">
+              <label for="emergency_transfer_phone">Emergency Transfer Phone Number (Optional — Growth &amp; Pro)</label>
               <input type="tel" id="emergency_transfer_phone" name="emergency_transfer_phone" placeholder="(770) 555-0199" />
               <span class="hint">If a caller has an urgent emergency, the AI can transfer them straight to this number. Tip: if you forward your main line, use a separate mobile or on-call number here so transfers don't loop back.</span>
               <div id="loopWarn" class="loop-warn">Heads up: this matches your Current Business Phone. When forwarding your main line, use a different on-call number for transfers so calls don't loop back to your AI.</div>
@@ -927,6 +927,10 @@
 
     document.getElementById("stripe_session_id").value = sessionId;
     document.getElementById("plan").value = planRaw || "unspecified";
+    const emergencyTransferField = document.getElementById("emergencyTransferField");
+    if (emergencyTransferField && planRaw === "starter") {
+      emergencyTransferField.style.display = "none";
+    }
 
     if (sessionId) {
       banner.className = "banner verified";

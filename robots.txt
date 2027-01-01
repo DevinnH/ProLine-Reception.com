@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /onboarding.html
+Disallow: /thank-you.html
+Disallow: /guide.html
+
+Sitemap: https://proline-reception.com/sitemap.xml

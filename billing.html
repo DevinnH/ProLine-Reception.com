@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manage Billing &amp; Subscription | ProLine Reception</title>
+  <meta name="description" content="Update your payment method, view monthly invoices, or cancel your ProLine Reception subscription anytime." />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <style>
+    :root {
+      --bg: #070b12;
+      --card: rgba(255, 255, 255, 0.05);
+      --text: #f8fafc;
+      --muted: #a8b3c7;
+      --line: rgba(255, 255, 255, 0.12);
+      --blue: #38bdf8;
+      --blue-2: #2563eb;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(56, 189, 248, 0.18), transparent 32rem),
+        linear-gradient(180deg, #050914 0%, #07101e 55%, #060a12 100%);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .wrap {
+      width: min(560px, calc(100% - 36px));
+      margin: 48px auto;
+    }
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 28px;
+    }
+    .top-bar img { height: 44px; width: auto; }
+    .back-link {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .back-link:hover { color: var(--text); }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 32px;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.45);
+    }
+    h1 {
+      font-size: 1.65rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 8px;
+    }
+    .sub {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 22px;
+    }
+    label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+    input[type="email"] {
+      width: 100%;
+      padding: 13px 15px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: rgba(5, 9, 20, 0.75);
+      color: var(--text);
+      font: inherit;
+      font-size: 1rem;
+      margin-bottom: 16px;
+    }
+    input[type="email"]:focus {
+      outline: none;
+      border-color: var(--blue);
+    }
+    .btn {
+      width: 100%;
+      padding: 14px 20px;
+      border-radius: 12px;
+      border: 0;
+      background: linear-gradient(135deg, var(--blue), var(--blue-2));
+      color: #fff;
+      font: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn[disabled] {
+      opacity: 0.6;
+      cursor: wait;
+    }
+    .msg {
+      margin-top: 14px;
+      font-size: 0.9rem;
+      min-height: 20px;
+    }
+    .msg.err { color: #fda4af; }
+    .msg.ok { color: #86efac; }
+    .notes {
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+    .notes a { color: var(--blue); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top-bar">
+      <a href="index.html" aria-label="ProLine Reception home"><img src="logo.png" alt="ProLine Reception Logo" width="882" height="308"></a>
+      <a class="back-link" href="index.html">&larr; Back to Home</a>
+    </div>
+
+    <main class="card">
+      <h1>Manage Your Subscription</h1>
+      <p class="sub">Enter the billing email address you used at checkout to open your secure Stripe Billing Portal. From there you can update your card, download invoices, or cancel your plan anytime.</p>
+
+      <form id="portalForm">
+        <label for="billingEmail">Billing Email Address</label>
+        <input type="email" id="billingEmail" name="email" placeholder="you@yourbusiness.com" required autocomplete="email" />
+        <button type="submit" class="btn" id="portalBtn">Open Secure Billing Portal</button>
+        <p id="portalMsg" class="msg"></p>
+      </form>
+
+      <div class="notes">
+        Need help or want to switch plans? Email <a href="mailto:Support@ProLine-Reception.com">Support@ProLine-Reception.com</a> or review our <a href="terms.html">Terms &amp; Conditions</a>.
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const form = document.getElementById('portalForm');
+    const btn = document.getElementById('portalBtn');
+    const msg = document.getElementById('portalMsg');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = document.getElementById('billingEmail').value.trim();
+      if (!email) return;
+      btn.disabled = true;
+      btn.textContent = 'Opening Billing Portal...';
+      msg.className = 'msg';
+      msg.textContent = '';
+
+      try {
+        const res = await fetch('https://proline-onboarding.prolineailab-bot.workers.dev/billing-portal', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email })
+        });
+        const data = await res.json();
+        if (res.ok && data.ok && data.url) {
+          msg.className = 'msg ok';
+          msg.textContent = 'Redirecting to Stripe Billing Portal...';
+          window.location.href = data.url;
+        } else {
+          msg.className = 'msg err';
+          msg.textContent = data.error || 'Could not locate that billing account.';
+          btn.disabled = false;
+          btn.textContent = 'Open Secure Billing Portal';
+        }
+      } catch (err) {
+        msg.className = 'msg err';
+        msg.textContent = 'Network error. Please try again in a moment.';
+        btn.disabled = false;
+        btn.textContent = 'Open Secure Billing Portal';
+      }
+    });
+  </script>
+</body>
+</html>

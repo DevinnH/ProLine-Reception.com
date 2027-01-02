@@ -8,6 +8,9 @@
   var STYLE_ID = "proline-tour-styles";
   var ROOT_ID = "proline-tour-root";
   var LAUNCHER_ID = "proline-tour-launcher";
+  var DOCK_ID = "proline-floating-dock";
+  var BILLING_ID = "proline-billing-btn";
+  var BILLING_URL = "https://proline-reception.com/billing.html";
 
   function getLocationId() {
     var m = window.location.pathname.match(/\/location\/([^\/]+)/);
@@ -77,7 +80,7 @@
     },
     {
       title: "You're All Set!",
-      body: "You can replay this walkthrough anytime using the small '? CRM Tour' button in the bottom-right corner, or click 'Start Here' in your left menu for step-by-step guides.",
+      body: "You can replay this walkthrough or manage your billing and subscription anytime using the buttons in the bottom-right corner, or click 'Start Here' in your left menu for step-by-step guides.",
       target: null
     }
   ];
@@ -85,21 +88,28 @@
   function injectStyles() {
     if (document.getElementById(STYLE_ID)) return;
     var css = [
-      "#" + LAUNCHER_ID + " {",
+      "#" + DOCK_ID + " {",
       "  position: fixed; bottom: 18px; right: 80px; z-index: 99990;",
+      "  display: inline-flex; align-items: center; gap: 10px;",
+      "  font-family: Inter, ui-sans-serif, system-ui, -apple-system, sans-serif;",
+      "}",
+      "#" + LAUNCHER_ID + ", #" + BILLING_ID + " {",
       "  display: inline-flex; align-items: center; gap: 7px;",
       "  background: linear-gradient(135deg, #0f172a, #1e293b);",
       "  color: #f8fafc; border: 1px solid rgba(56, 189, 248, 0.45);",
       "  border-radius: 999px; padding: 9px 15px; font-size: 13px; font-weight: 600;",
-      "  font-family: Inter, ui-sans-serif, system-ui, -apple-system, sans-serif;",
+      "  font-family: inherit; text-decoration: none;",
       "  cursor: pointer; box-shadow: 0 8px 24px rgba(2, 6, 23, 0.35);",
       "  transition: transform 0.15s ease, border-color 0.15s ease;",
       "}",
+      "#" + BILLING_ID + " { border-color: rgba(34, 197, 94, 0.45); }",
       "#" + LAUNCHER_ID + ":hover { transform: translateY(-1px); border-color: #38bdf8; }",
-      "#" + LAUNCHER_ID + " .pl-dot {",
+      "#" + BILLING_ID + ":hover { transform: translateY(-1px); border-color: #22c55e; color: #ffffff; }",
+      "#" + LAUNCHER_ID + " .pl-dot, #" + BILLING_ID + " .pl-dot {",
       "  width: 18px; height: 18px; border-radius: 999px; background: #38bdf8; color: #07101e;",
       "  display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 12px;",
       "}",
+      "#" + BILLING_ID + " .pl-dot { background: #22c55e; }",
       "#" + ROOT_ID + " {",
       "  position: fixed; inset: 0; z-index: 99999;",
       "  font-family: Inter, ui-sans-serif, system-ui, -apple-system, sans-serif;",
@@ -276,19 +286,35 @@
 
   function ensureLauncher() {
     if (!isSubAccountPage()) {
-      var existing = document.getElementById(LAUNCHER_ID);
-      if (existing) existing.remove();
+      var existingDock = document.getElementById(DOCK_ID);
+      if (existingDock) existingDock.remove();
+      var existingBtn = document.getElementById(LAUNCHER_ID);
+      if (existingBtn) existingBtn.remove();
       closeTour(false);
       return;
     }
     injectStyles();
-    if (!document.getElementById(LAUNCHER_ID)) {
+    if (!document.getElementById(DOCK_ID)) {
+      var dock = document.createElement("div");
+      dock.id = DOCK_ID;
+
+      var billingLink = document.createElement("a");
+      billingLink.id = BILLING_ID;
+      billingLink.href = BILLING_URL;
+      billingLink.target = "_blank";
+      billingLink.rel = "noopener noreferrer";
+      billingLink.title = "Update card, view invoices, or cancel subscription";
+      billingLink.innerHTML = '<span class="pl-dot">$</span><span>Manage Billing</span>';
+
       var btn = document.createElement("button");
       btn.id = LAUNCHER_ID;
       btn.type = "button";
       btn.innerHTML = '<span class="pl-dot">?</span><span>CRM Tour</span>';
       btn.addEventListener("click", startTour);
-      document.body.appendChild(btn);
+
+      dock.appendChild(billingLink);
+      dock.appendChild(btn);
+      document.body.appendChild(dock);
     }
   }
 

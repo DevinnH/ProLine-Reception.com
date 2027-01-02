@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Manage Billing &amp; Subscription | ProLine Reception</title>
-  <meta name="description" content="Update your payment method, view monthly invoices, or cancel your ProLine Reception subscription anytime." />
+  <meta name="description" content="Switch plans, update your payment method, view monthly invoices, or cancel your ProLine Reception subscription anytime." />
   <meta name="robots" content="noindex, nofollow" />
   <link rel="icon" type="image/png" href="favicon.png" />
   <style>
@@ -16,6 +16,7 @@
       --line: rgba(255, 255, 255, 0.12);
       --blue: #38bdf8;
       --blue-2: #2563eb;
+      --green: #22c55e;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -30,14 +31,14 @@
       flex-direction: column;
     }
     .wrap {
-      width: min(560px, calc(100% - 36px));
-      margin: 48px auto;
+      width: min(580px, calc(100% - 36px));
+      margin: 44px auto 64px;
     }
     .top-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 28px;
+      margin-bottom: 26px;
     }
     .top-bar img { height: 44px; width: auto; }
     .back-link {
@@ -47,32 +48,63 @@
       font-weight: 600;
     }
     .back-link:hover { color: var(--text); }
+    .sync-banner {
+      display: none;
+      margin-bottom: 18px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: rgba(34, 197, 94, 0.12);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      color: #bbf7d0;
+      font-size: 0.92rem;
+    }
+    .sync-banner.show { display: block; }
     .card {
       background: var(--card);
       border: 1px solid var(--line);
       border-radius: 22px;
-      padding: 32px;
+      padding: 30px;
       box-shadow: 0 24px 70px rgba(0, 0, 0, 0.45);
+      margin-bottom: 20px;
     }
     h1 {
-      font-size: 1.65rem;
+      font-size: 1.6rem;
       font-weight: 800;
       letter-spacing: -0.03em;
       margin-bottom: 8px;
     }
+    h2 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
     .sub {
       color: var(--muted);
-      font-size: 0.95rem;
-      margin-bottom: 22px;
+      font-size: 0.94rem;
+      margin-bottom: 20px;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      color: #7dd3fc;
+      margin-bottom: 10px;
     }
     label {
       display: block;
       font-size: 0.88rem;
       font-weight: 600;
-      margin-bottom: 8px;
+      margin-bottom: 7px;
       color: var(--text);
     }
-    input[type="email"] {
+    input[type="email"], input[type="tel"] {
       width: 100%;
       padding: 13px 15px;
       border-radius: 12px;
@@ -81,9 +113,9 @@
       color: var(--text);
       font: inherit;
       font-size: 1rem;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
-    input[type="email"]:focus {
+    input:focus {
       outline: none;
       border-color: var(--blue);
     }
@@ -99,20 +131,25 @@
       font-weight: 700;
       cursor: pointer;
     }
+    .btn-sec {
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.42);
+      color: #e0f2fe;
+    }
     .btn[disabled] {
       opacity: 0.6;
       cursor: wait;
     }
     .msg {
-      margin-top: 14px;
+      margin-top: 12px;
       font-size: 0.9rem;
       min-height: 20px;
     }
     .msg.err { color: #fda4af; }
     .msg.ok { color: #86efac; }
     .notes {
-      margin-top: 22px;
-      padding-top: 18px;
+      margin-top: 20px;
+      padding-top: 16px;
       border-top: 1px solid var(--line);
       font-size: 0.86rem;
       color: var(--muted);
@@ -127,9 +164,11 @@
       <a class="back-link" href="index.html">&larr; Back to Home</a>
     </div>
 
+    <div id="syncBanner" class="sync-banner"></div>
+
     <main class="card">
       <h1>Manage Your Subscription</h1>
-      <p class="sub">Enter the billing email address you used at checkout to open your secure Stripe Billing Portal. From there you can update your card, download invoices, or cancel your plan anytime.</p>
+      <p class="sub">Enter the billing email address you used at checkout to open your secure Stripe Billing Portal. From there you can <strong>switch plans (Starter, Growth, or Pro)</strong>, update your card, download invoices, or cancel anytime.</p>
 
       <form id="portalForm">
         <label for="billingEmail">Billing Email Address</label>
@@ -139,27 +178,83 @@
       </form>
 
       <div class="notes">
-        Need help or want to switch plans? Email <a href="mailto:Support@ProLine-Reception.com">Support@ProLine-Reception.com</a> or review our <a href="terms.html">Terms &amp; Conditions</a>.
+        When you upgrade or downgrade between Starter, Growth, and Pro, your AI receptionist features and monthly minutes update automatically. Questions? Email <a href="mailto:Support@ProLine-Reception.com">Support@ProLine-Reception.com</a> or review our <a href="terms.html">Terms &amp; Conditions</a>.
       </div>
     </main>
+
+    <section class="card">
+      <span class="badge">Growth &amp; Pro Plans</span>
+      <h2>Update Emergency Transfer Phone Number</h2>
+      <p class="sub">Just upgraded from Starter, or need to change your on-call number? Enter a separate mobile or on-call number below so urgent calls transfer straight to your team.</p>
+
+      <form id="emergForm">
+        <label for="emergEmail">Billing Email Address</label>
+        <input type="email" id="emergEmail" name="email" placeholder="you@yourbusiness.com" required autocomplete="email" />
+
+        <label for="emergPhone">On-Call Emergency Transfer Number (US 10-digit)</label>
+        <input type="tel" id="emergPhone" name="phone" placeholder="(770) 555-0199" autocomplete="tel" />
+
+        <button type="submit" class="btn btn-sec" id="emergBtn">Save Emergency Transfer Number</button>
+        <p id="emergMsg" class="msg"></p>
+      </form>
+    </section>
   </div>
 
   <script>
+    const WORKER = 'https://proline-onboarding.prolineailab-bot.workers.dev';
     const form = document.getElementById('portalForm');
     const btn = document.getElementById('portalBtn');
     const msg = document.getElementById('portalMsg');
+    const billingEmailInput = document.getElementById('billingEmail');
+    const emergEmailInput = document.getElementById('emergEmail');
+    const syncBanner = document.getElementById('syncBanner');
+
+    // Prefill saved email and auto-sync plan when returning from Stripe Billing Portal
+    const savedEmail = sessionStorage.getItem('proline_billing_email') || '';
+    if (savedEmail) {
+      billingEmailInput.value = savedEmail;
+      emergEmailInput.value = savedEmail;
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('from_portal') === '1' && savedEmail) {
+      syncBanner.classList.add('show');
+      syncBanner.textContent = 'Syncing your updated subscription and AI receptionist features...';
+      fetch(WORKER + '/sync-plan', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: savedEmail })
+      })
+      .then(r => r.json())
+      .then(data => {
+        if (data.ok && data.synced && data.accounts && data.accounts.length) {
+          const acct = data.accounts[0];
+          const planName = acct.plan ? acct.plan.charAt(0).toUpperCase() + acct.plan.slice(1) : 'Active';
+          syncBanner.textContent = acct.plan_switched
+            ? `Synced! Your ${acct.business_name} AI receptionist is now active on the ${planName} plan (${acct.minute_limit} mins/cycle).`
+            : `All set! Your ${acct.business_name} subscription is synced on the ${planName} plan (${acct.minute_limit} mins/cycle).`;
+        } else {
+          syncBanner.textContent = 'Billing portal closed. Any plan changes will sync automatically.';
+        }
+      })
+      .catch(() => {
+        syncBanner.textContent = 'Billing portal closed. Any plan changes will sync automatically.';
+      });
+    }
 
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
-      const email = document.getElementById('billingEmail').value.trim();
+      const email = billingEmailInput.value.trim();
       if (!email) return;
+      sessionStorage.setItem('proline_billing_email', email);
+      emergEmailInput.value = email;
       btn.disabled = true;
       btn.textContent = 'Opening Billing Portal...';
       msg.className = 'msg';
       msg.textContent = '';
 
       try {
-        const res = await fetch('https://proline-onboarding.prolineailab-bot.workers.dev/billing-portal', {
+        const res = await fetch(WORKER + '/billing-portal', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ email })
@@ -180,6 +275,43 @@
         msg.textContent = 'Network error. Please try again in a moment.';
         btn.disabled = false;
         btn.textContent = 'Open Secure Billing Portal';
+      }
+    });
+
+    const emergForm = document.getElementById('emergForm');
+    const emergBtn = document.getElementById('emergBtn');
+    const emergMsg = document.getElementById('emergMsg');
+
+    emergForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = emergEmailInput.value.trim();
+      const emergency_transfer_phone = document.getElementById('emergPhone').value.trim();
+      if (!email) return;
+      emergBtn.disabled = true;
+      emergBtn.textContent = 'Saving...';
+      emergMsg.className = 'msg';
+      emergMsg.textContent = '';
+
+      try {
+        const res = await fetch(WORKER + '/update-emergency-phone', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, emergency_transfer_phone })
+        });
+        const data = await res.json();
+        if (res.ok && data.ok) {
+          emergMsg.className = 'msg ok';
+          emergMsg.textContent = data.message || 'Emergency transfer number saved!';
+        } else {
+          emergMsg.className = 'msg err';
+          emergMsg.textContent = data.error || 'Could not update emergency transfer number.';
+        }
+      } catch (err) {
+        emergMsg.className = 'msg err';
+        emergMsg.textContent = 'Network error. Please try again in a moment.';
+      } finally {
+        emergBtn.disabled = false;
+        emergBtn.textContent = 'Save Emergency Transfer Number';
       }
     });
   </script>

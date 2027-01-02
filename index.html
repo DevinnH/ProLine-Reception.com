@@ -1204,6 +1204,141 @@
         flex-direction: column;
       }
     }
+  
+    /* Terms & Conditions Checkout Modal */
+    .tc-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 7, 18, 0.82);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 9999;
+    }
+    .tc-backdrop.open { display: flex; }
+    .tc-modal {
+      width: min(640px, 100%);
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      background: #0b1220;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 22px;
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.65);
+      overflow: hidden;
+      color: var(--text);
+    }
+    .tc-header {
+      padding: 20px 24px 16px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .tc-header h3 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
+    .tc-sub {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .tc-close {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--line);
+      color: var(--muted);
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      font-size: 1.25rem;
+      line-height: 1;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .tc-close:hover { color: var(--text); background: rgba(255, 255, 255, 0.12); }
+    .tc-plan-bar {
+      margin: 16px 24px 0;
+      padding: 12px 16px;
+      border-radius: 14px;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.92rem;
+    }
+    .tc-plan-bar strong { color: #7dd3fc; }
+    .tc-body {
+      padding: 16px 24px;
+      overflow-y: auto;
+      font-size: 0.92rem;
+      line-height: 1.62;
+      color: var(--muted);
+    }
+    .tc-body h4 {
+      color: var(--text);
+      font-size: 0.96rem;
+      font-weight: 700;
+      margin: 14px 0 4px;
+    }
+    .tc-body h4:first-child { margin-top: 0; }
+    .tc-body p { margin-bottom: 8px; }
+    .tc-footer {
+      padding: 16px 24px 20px;
+      border-top: 1px solid var(--line);
+      background: rgba(5, 9, 20, 0.65);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .tc-agree {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.9rem;
+      color: var(--text);
+      cursor: pointer;
+      user-select: none;
+    }
+    .tc-agree input {
+      margin-top: 3px;
+      width: 18px;
+      height: 18px;
+      accent-color: #38bdf8;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .tc-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .tc-full-link {
+      font-size: 0.85rem;
+      color: var(--blue);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .tc-btn-group {
+      display: flex;
+      gap: 10px;
+      margin-left: auto;
+    }
+    .tc-continue[disabled] {
+      opacity: 0.45;
+      cursor: not-allowed;
+      pointer-events: none;
+    }
+
   </style>
 
 <!-- Meta Pixel Code -->
@@ -1637,6 +1772,7 @@ method="POST">
   <a href="#pricing">Pricing</a>
   <a href="#faq">FAQ</a>
   <a href="#contact">Contact</a>
+  <a href="terms.html">Terms</a>
 </div>
       <span>© <span id="year"></span> ProLine Reception. All rights reserved.</span>
     </div>
@@ -1718,6 +1854,140 @@ form.addEventListener("submit", async function (event) {
   }
 });
 </script>
+
+
+  <div class="tc-backdrop" id="tcBackdrop" role="dialog" aria-modal="true" aria-labelledby="tcTitle" aria-hidden="true">
+    <div class="tc-modal">
+      <div class="tc-header">
+        <div>
+          <h3 id="tcTitle">Terms &amp; Conditions — Service Agreement</h3>
+          <p class="tc-sub">Please review and accept our plain-English terms before continuing to secure Stripe checkout.</p>
+        </div>
+        <button type="button" class="tc-close" id="tcClose" aria-label="Close terms popup">&times;</button>
+      </div>
+
+      <div class="tc-plan-bar">
+        <span>Selected Plan: <strong id="tcPlanLabel">Growth Plan</strong></span>
+        <span id="tcPlanDetails">$497/mo + $499 one-time setup</span>
+      </div>
+
+      <div class="tc-body" id="tcScrollBody">
+        <h4>1. What ProLine Reception Provides</h4>
+        <p>ProLine Reception provides an automated 24/7 AI phone receptionist, a dedicated CRM dashboard, a local AI phone number, and live in-call appointment booking according to the monthly plan you select (Starter, Growth, or Pro).</p>
+
+        <h4>2. One-Time Setup Fee &amp; Monthly Billing</h4>
+        <p>Your first checkout includes a one-time <strong>$499 installation fee</strong> plus your first month's plan rate ($297/mo Starter, $497/mo Growth, or $697/mo Pro). Your monthly billing cycle, included AI minutes, and monthly resets are anchored to the exact calendar day you sign up—not the 1st of the month. The $499 setup fee is non-refundable once your AI receptionist and CRM sub-account are built.</p>
+
+        <h4>3. Included Minutes &amp; Automatic Overage Surcharges</h4>
+        <p>Each plan includes a monthly allowance of AI call minutes (300 mins on Starter, 750 mins on Growth, or 1,500 mins on Pro). <strong>Your AI receptionist will never shut off if you go over your included minutes.</strong> Any extra minutes used during a billing cycle are automatically billed on your next monthly renewal invoice at <strong>$0.50/min (Starter)</strong>, <strong>$0.40/min (Growth)</strong>, or <strong>$0.35/min (Pro)</strong>.</p>
+
+        <h4>4. Month-to-Month Flexibility &amp; Cancellation</h4>
+        <p>There are no long-term contracts. You may cancel anytime by emailing <strong>Support@ProLine-Reception.com</strong> before your next monthly renewal date. Your receptionist stays active through the end of your current paid billing cycle, and any overage minutes accrued during that final cycle will be billed on your closing invoice. Partial-month refunds are not issued.</p>
+
+        <h4>5. AI Service Scope &amp; Emergency Calls</h4>
+        <p>ProLine Reception is an automated business answering and scheduling assistant—not a 911 or life-safety emergency dispatch service. You are responsible for entering and keeping your business hours, services, pricing notes, and (on Growth and Pro) emergency transfer phone number accurate.</p>
+
+        <h4>6. Call Recording, Privacy &amp; Compliance</h4>
+        <p>Inbound calls handled by your AI receptionist may be recorded and transcribed to create call summaries and lead notes in your CRM dashboard. You are responsible for complying with any local, state, or federal call-recording notice rules or industry privacy laws that apply to your business. Standard ProLine Reception plans are not intended for HIPAA-regulated protected health records unless separately agreed in writing.</p>
+
+        <h4>7. Governing Law</h4>
+        <p>This agreement is governed by the laws of the State of Georgia, without regard to conflict-of-law rules. For questions or support, email <strong>Support@ProLine-Reception.com</strong>.</p>
+      </div>
+
+      <div class="tc-footer">
+        <label class="tc-agree">
+          <input type="checkbox" id="tcAgreeCheck" />
+          <span>I have read and agree to the ProLine Reception Terms &amp; Conditions, including recurring monthly billing and per-minute overage charges if my plan allowance is exceeded.</span>
+        </label>
+        <div class="tc-actions">
+          <a class="tc-full-link" href="terms.html" target="_blank" rel="noopener">Open full terms in new tab</a>
+          <div class="tc-btn-group">
+            <button type="button" class="btn btn-secondary" id="tcCancel">Cancel</button>
+            <button type="button" class="btn btn-primary tc-continue" id="tcContinue" disabled>Continue to Checkout</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const backdrop = document.getElementById('tcBackdrop');
+      const closeBtn = document.getElementById('tcClose');
+      const cancelBtn = document.getElementById('tcCancel');
+      const continueBtn = document.getElementById('tcContinue');
+      const agreeCheck = document.getElementById('tcAgreeCheck');
+      const planLabelEl = document.getElementById('tcPlanLabel');
+      const planDetailsEl = document.getElementById('tcPlanDetails');
+      const scrollBody = document.getElementById('tcScrollBody');
+
+      if (!backdrop) return;
+
+      let pendingCheckoutUrl = '';
+      let pendingPlanName = '';
+
+      const planMeta = {
+        starter: { label: 'Starter Plan', details: '$297/mo + $499 setup • 300 mins ($0.50/min overage)' },
+        growth:  { label: 'Growth Plan',  details: '$497/mo + $499 setup • 750 mins ($0.40/min overage)' },
+        pro:     { label: 'Pro Plan',     details: '$697/mo + $499 setup • 1,500 mins ($0.35/min overage)' }
+      };
+
+      function openModal(planKey, checkoutUrl) {
+        const meta = planMeta[planKey] || planMeta.growth;
+        pendingCheckoutUrl = checkoutUrl;
+        pendingPlanName = meta.label;
+        planLabelEl.textContent = meta.label;
+        planDetailsEl.textContent = meta.details;
+        agreeCheck.checked = false;
+        continueBtn.disabled = true;
+        if (scrollBody) scrollBody.scrollTop = 0;
+        backdrop.classList.add('open');
+        backdrop.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeModal() {
+        backdrop.classList.remove('open');
+        backdrop.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+        pendingCheckoutUrl = '';
+      }
+
+      document.querySelectorAll('.price-card a.btn').forEach(btn => {
+        btn.addEventListener('click', function (e) {
+          const href = btn.getAttribute('href') || '';
+          if (!href) return;
+          e.preventDefault();
+          const card = btn.closest('.price-card');
+          const title = (card && card.querySelector('h3') ? card.querySelector('h3').textContent : '').trim().toLowerCase();
+          const key = title.includes('starter') ? 'starter' : (title.includes('pro') ? 'pro' : 'growth');
+          openModal(key, href);
+        });
+      });
+
+      agreeCheck.addEventListener('change', function () {
+        continueBtn.disabled = !agreeCheck.checked;
+      });
+
+      continueBtn.addEventListener('click', function () {
+        if (!agreeCheck.checked || !pendingCheckoutUrl) return;
+        try {
+          if (typeof fbq === 'function') fbq('track', 'InitiateCheckout', { content_name: pendingPlanName });
+          if (typeof gtag === 'function') gtag('event', 'begin_checkout', { item_name: pendingPlanName });
+        } catch (_) {}
+        window.location.href = pendingCheckoutUrl;
+      });
+
+      closeBtn.addEventListener('click', closeModal);
+      cancelBtn.addEventListener('click', closeModal);
+      backdrop.addEventListener('click', function (e) {
+        if (e.target === backdrop) closeModal();
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && backdrop.classList.contains('open')) closeModal();
+      });
+    })();
+  </script>
 
 </body>
 </html>

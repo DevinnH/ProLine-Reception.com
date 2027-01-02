@@ -314,6 +314,40 @@
       .hero { padding: 20px; }
       .support-bar { padding: 18px; }
     }
+  
+    .support-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .btn-outline {
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.42);
+      color: #7dd3fc;
+    }
+    .btn-outline:hover {
+      background: rgba(56, 189, 248, 0.22);
+      color: #ffffff;
+    }
+    .inline-portal-btn {
+      display: inline-flex;
+      align-items: center;
+      margin-top: 10px;
+      padding: 9px 15px;
+      border-radius: 10px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      color: #7dd3fc;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .inline-portal-btn:hover {
+      background: rgba(56, 189, 248, 0.24);
+      color: #ffffff;
+    }
+
   </style>
 </head>
 <body>
@@ -426,6 +460,18 @@
           </ol>
         </div>
       </details>
+
+      <details>
+        <summary>How to update your card, view invoices, or cancel your subscription</summary>
+        <div class="details-body">
+          <ol>
+            <li>Click the <strong>Manage Billing</strong> button below (or the green <strong>$ Manage Billing</strong> button in the bottom-right corner of your dashboard anytime).</li>
+            <li>Enter the billing email address you used at checkout to open your secure Stripe Billing Portal.</li>
+            <li>From there you can update your payment method, download past invoices, or cancel your subscription anytime.</li>
+          </ol>
+          <a class="inline-portal-btn" href="https://proline-reception.com/billing.html" target="_blank" rel="noopener noreferrer">Open Billing &amp; Subscription Portal &rarr;</a>
+        </div>
+      </details>
     </section>
 
     <section class="alerts-box">
@@ -444,9 +490,14 @@
         <h3>Need a hand or want to tweak what your AI says?</h3>
         <p>Reach out to our team anytime and we'll take care of it for you.</p>
       </div>
-      <a class="btn" href="mailto:Support@ProLine-Reception.com?subject=ProLine%20Reception%20Dashboard%20Support">
-        Email ProLine Support
-      </a>
+      <div class="support-actions">
+        <a class="btn btn-outline" href="https://proline-reception.com/billing.html" target="_blank" rel="noopener noreferrer">
+          Manage Billing &amp; Subscription
+        </a>
+        <a class="btn" href="mailto:Support@ProLine-Reception.com?subject=ProLine%20Reception%20Dashboard%20Support">
+          Email ProLine Support
+        </a>
+      </div>
     </section>
   </main>
 </body>
